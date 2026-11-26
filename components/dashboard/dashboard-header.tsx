@@ -1,4 +1,8 @@
-import { Bell, Search } from "lucide-react";
+"use client";
+
+import { Bell, Search, Menu } from "lucide-react";
+
+import { useDashboardMenu } from "@/components/dashboard/dashboard-shell";
 
 type DashboardHeaderProps = {
   userName: string;
@@ -12,25 +16,40 @@ export default function DashboardHeader({
   description,
 }: DashboardHeaderProps) {
   const firstName = userName.trim().split(" ")[0] || "there";
+  const { openMenu } = useDashboardMenu();
 
   return (
-    <header className="flex min-h-20 items-center justify-between gap-6 border-b border-border bg-background px-6 py-4 lg:px-8">
+    <header className="flex min-h-20 items-center justify-between gap-3 border-b border-border bg-background px-4 py-4 sm:gap-6 sm:px-6 lg:px-8">
       {/* Page Title */}
-      <div className="min-w-0">
-        <h1 className="truncate text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-          {title}
-        </h1>
+      <div className="flex min-w-0 items-center gap-3">
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={openMenu}
+          aria-label="Open navigation menu"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/40 hover:text-foreground lg:hidden"
+        >
+          <Menu size={20} strokeWidth={1.8} />
+        </button>
 
-        <p className="mt-1 truncate text-sm text-muted">{description}</p>
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {title}
+          </h1>
+
+          <p className="mt-1 truncate text-xs text-muted sm:text-sm">
+            {description}
+          </p>
+        </div>
       </div>
 
       {/* Actions */}
-      <div className="flex shrink-0 items-center gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         {/* Search */}
         <button
           type="button"
           aria-label="Search"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/40 hover:text-foreground"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/40 hover:text-foreground sm:h-10 sm:w-10"
         >
           <Search size={18} strokeWidth={1.8} />
         </button>
@@ -39,7 +58,7 @@ export default function DashboardHeader({
         <button
           type="button"
           aria-label="Notifications"
-          className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/40 hover:text-foreground"
+          className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:border-primary/40 hover:text-foreground sm:h-10 sm:w-10"
         >
           <Bell size={18} strokeWidth={1.8} />
 
@@ -47,8 +66,8 @@ export default function DashboardHeader({
         </button>
 
         {/* User Profile */}
-        <div className="flex items-center gap-3 border-l border-border pl-4">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/30 bg-primary/15 text-sm font-semibold text-primary-light">
+        <div className="flex items-center gap-2 border-l border-border pl-2 sm:gap-3 sm:pl-4">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/15 text-sm font-semibold text-primary-light">
             {firstName.charAt(0).toUpperCase()}
           </div>
 
